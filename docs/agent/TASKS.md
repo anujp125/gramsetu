@@ -63,7 +63,7 @@ Statuses: TODO · IN PROGRESS · BLOCKED · REVIEW · DONE. Take the top unblock
 - [x] T-087 Live-data auth/refresh/Room v8/grievance media wiring, Material 3 `NavigationBar` UI/UX overhaul & `RMX2156` physical device verification — DONE
 - [x] T-088 Full-stack stabilisation, P0/P1/P2 logic & Material 3 UI/UX overhaul across Phases 1–5 (`AUDIT.md`) — DONE
 - [x] T-093 Align and verify Python/uv, Android JDK/Gradle, Node/pnpm, CI, and container toolchains — DONE (PR #8 merged; all GitHub Actions checks passed)
-- [x] T-094 Audit local/remote branches and reconcile stale documentation statuses — DONE (report: `docs/audit/BRANCH_AND_DOCUMENTATION_AUDIT_2026-12-16.md`)
+- [ ] T-094 Audit local/remote branches and reconcile stale documentation statuses — REVIEW (PR #11 open; human review pending; report: `docs/audit/BRANCH_AND_DOCUMENTATION_AUDIT_2026-12-16.md`)
 
 ## Phase 9 — Demo and release
 - [ ] T-090 Demo script, project report assets — TODO

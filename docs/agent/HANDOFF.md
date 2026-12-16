@@ -3,10 +3,10 @@
 - **Agent/tool:** GitHub Copilot
 - **Task:** T-094 — local/remote branch and documentation audit
 - **Branch:** `docs/audit-docs-corrections`
-- **PR:** Not yet opened
+- **PR:** [#11](https://github.com/anujp125/gramsetu/pull/11) — open; human review pending
 - **Done:** Refreshed remote refs; audited local and remote branches and merged PR history; reconciled T-080/T-081 validation status, T-092/T-093 merge status, setup commands, historical audit framing, portable source links, and accessibility guidance. Recorded branch protection and validation gaps in the audit report and risk register.
 - **Files changed:** `docs/design/ACCESSIBILITY.md`; agent state, task, and handoff docs; testing known issues; audit activity log, full-stack audit, risk register, historical audit links; new branch/documentation audit report.
 - **Tests run + results:** Repository-wide Markdown relative-link check passed (114 files scanned, zero broken relative links); `git diff --check` passed. Documentation-only changes; no code tests required.
-- **Next:** Review and merge the documentation PR. Configure `main` branch protection and clean verified stale refs as a separate maintainer action.
+- **Next:** Complete human review and merge PR #11. Configure `main` branch protection and clean verified stale refs as a separate maintainer action.
 - **Open questions:** None.
 - **Known issues/limits:** GitHub reports all remote branches as unprotected. Local `main` was 10 commits behind `origin/main`; stale local refs and merged topic branches were not deleted. Hosted Render/Supabase validation, the T-080 2 GB AVD benchmark, and T-081 supervised participant sessions remain pending.

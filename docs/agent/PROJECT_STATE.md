@@ -1,7 +1,7 @@
 # Project State
 _Last updated: 2026-12-16 by GitHub Copilot (`T-094` branch and documentation audit)_
 
-**Phase:** T-080/T-081 remain in progress for interactive device and participant validation; audit follow-ups `T-083`–`T-088` complete; T-092 and T-093 are merged; [PR #8](https://github.com/anujp125/gramsetu/pull/8) passed all checks and was merged; T-094 branch/documentation audit completed. Phase 9 items T-090/T-091 remain open.
+**Phase:** T-080/T-081 remain in progress for interactive device and participant validation; audit follow-ups `T-083`–`T-088` complete; T-092 and T-093 are merged; [PR #8](https://github.com/anujp125/gramsetu/pull/8) passed all checks and was merged; T-094 audit changes are in [PR #11](https://github.com/anujp125/gramsetu/pull/11), awaiting human review. Phase 9 items T-090/T-091 remain open.
 **Code status:** `infra/` (Docker Postgres+PostGIS+pgvector & MinIO verified), `backend/` (`0004`+`0005` Alembic migrations, P0 ownership/rate-limit/bbox/bilingual/DPDP media purge/pagination; `67 passed`), `ai-service/` (`12 passed`, 100% across offline golden evals), `android/` (Room v11 `MIGRATION_10_11`, Material 3 4-tile Home & 4-step Grievance stepper, EXIF-stripped thumbnails, offline verified KB, 200% font-scale tests; full lint/test/build gates pass; release APKs 7.88 MB arm64-v8a / 6.20 MB armeabi-v7a / 8.43 MB x86_64), and `web-admin/` (`5 passed`).
 **Docs status:** v0.2 reconciled (`T-001`), `D-001`…`D-013` & `ADR-0007`…`ADR-0010` (`T-002`), and Phases 1–7 documented.
 
