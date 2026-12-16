@@ -16,4 +16,4 @@ ENV FAISS_INDEX_PATH=/data/faiss_index \
 
 EXPOSE 8001
 
-CMD ["uv", "run", "--no-sync", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]
+CMD ["sh", "-c", "uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-10000}"]
