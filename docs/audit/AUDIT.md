@@ -1,9 +1,9 @@
 # GramSetu Full-Stack Audit (`AUDIT.md`)
 
 - **Date:** 2026-12-15
-- **Branch audited:** `feature/ai-triage-and-rag-v2` (branched from `feature/T-087-live-readiness-and-ux`)
+- **Branch audited:** `feature/ai-triage-and-rag-v2` (branched from `feature/T-087-live-readiness-and-ux`; historical branch name, no longer present in current refs)
 - **Physical test device attached:** `RMX2156` (`LJRGEUX8BQ6PKRLN`, Android 12, `arm64-v8a`)
-- **Rule compliance:** No source code, schema, dependency, or CI changes made. This document is the Section 1 audit deliverable; **Phase 1 awaits explicit human approval.**
+- **Status:** Historical audit snapshot. Sections 1–4 describe the pre-T-088 baseline; Section 5 is the original proposed remediation plan and is superseded by the implementation record in Section 6. The approval gate was passed for that work. Do not treat historical findings as a current open-issue list without revalidation. See the [branch and documentation audit](./BRANCH_AND_DOCUMENTATION_AUDIT_2026-12-16.md) for current repository status.
 
 ---
 
@@ -65,7 +65,7 @@
    - Over USB to a physical phone (`RMX2156`), `10.0.2.2:8000` is the Android Emulator host alias—unreachable on real hardware (`ConnectException`/`SocketTimeoutException`). Even on a `localhost:8000` USB debug build (`T-087`), disconnecting/reconnecting USB or restarting ADB clears `adb reverse`, making `localhost:8000` connect to the phone itself (`Connection refused`).
    - Additionally, `fastapi dev` binds `127.0.0.1:8000` (not `0.0.0.0`), so even on the same Wi-Fi LAN the phone cannot reach the PC's LAN IP.
 3. **Why the app showed `"Server unreachable"`:**
-   - All network `IOException`s in [`ProblemDetailParser.formatNetworkError`](file:///c:/Users/anujp/OneDrive/Desktop/gramsetu/android/core/data/src/main/kotlin/com/gramsetu/core/data/remote/ProblemDetailDto.kt#L18-L24) map non-timeout `IOException`s (including `ConnectException` to `10.0.2.2:8000` or `localhost:8000`) to `"Server unreachable — showing device data."` (and `RoomGrievanceTrackingRepository` sets `lastError` to that string).
+   - All network `IOException`s in [`ProblemDetailParser.formatNetworkError`](../../android/core/data/src/main/kotlin/com/gramsetu/core/data/remote/ProblemDetailDto.kt#L18-L24) map non-timeout `IOException`s (including `ConnectException` to `10.0.2.2:8000` or `localhost:8000`) to `"Server unreachable — showing device data."` (and `RoomGrievanceTrackingRepository` sets `lastError` to that string).
 
 ---
 
@@ -156,7 +156,7 @@ Per Section 0 (*"If this prompt conflicts with the docs, stop and ask"*) and `AG
 
 ---
 
-## 5. Phased Execution Plan (Awaiting Approval Before Phase 1)
+## 5. Original Phased Execution Plan (Historical; subsequently implemented)
 
 ### Phase 1: P0 Privacy, Auth, Sync & Data Loss (`P0-1` to `P0-4` + Backend Auth/Sync Leaks)
 - **Backend:** Fix Guest leak on `GET /v1/sync/changes` (`grievances`, `inspection_tasks`); enforce `MediaAsset.owner_id` + non-withdrawn consent check in `_validate_references`; check deleted/inactive user on private JWT dependencies; add IP+account rate limits; expose `error_code` on RFC 9457 errors; add contract/ownership/IDOR `pytest` coverage.

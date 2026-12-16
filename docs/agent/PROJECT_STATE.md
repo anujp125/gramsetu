@@ -1,7 +1,7 @@
 # Project State
-_Last updated: 2026-12-16 by GitHub Copilot (`T-093` toolchain compatibility)_
+_Last updated: 2026-12-16 by GitHub Copilot (`T-094` branch and documentation audit)_
 
-**Phase:** Audit follow-ups `T-083`–`T-088` complete; `T-092` Android UI work has SDK validation; `T-093` toolchain alignment complete, [PR #8](https://github.com/anujp125/gramsetu/pull/8) open with local and remote CI passing; human review pending; next Phase 9 (`T-090`)
+**Phase:** T-080/T-081 remain in progress for interactive device and participant validation; audit follow-ups `T-083`–`T-088` complete; T-092 and T-093 are merged; [PR #8](https://github.com/anujp125/gramsetu/pull/8) passed all checks and was merged; T-094 audit changes are in [PR #11](https://github.com/anujp125/gramsetu/pull/11), awaiting human review. Phase 9 items T-090/T-091 remain open.
 **Code status:** `infra/` (Docker Postgres+PostGIS+pgvector & MinIO verified), `backend/` (`0004`+`0005` Alembic migrations, P0 ownership/rate-limit/bbox/bilingual/DPDP media purge/pagination; `67 passed`), `ai-service/` (`12 passed`, 100% across offline golden evals), `android/` (Room v11 `MIGRATION_10_11`, Material 3 4-tile Home & 4-step Grievance stepper, EXIF-stripped thumbnails, offline verified KB, 200% font-scale tests; full lint/test/build gates pass; release APKs 7.88 MB arm64-v8a / 6.20 MB armeabi-v7a / 8.43 MB x86_64), and `web-admin/` (`5 passed`).
 **Docs status:** v0.2 reconciled (`T-001`), `D-001`…`D-013` & `ADR-0007`…`ADR-0010` (`T-002`), and Phases 1–7 documented.
 
@@ -39,31 +39,31 @@ _Last updated: 2026-12-16 by GitHub Copilot (`T-093` toolchain compatibility)_
 - T-071 Backend `GET /v1/admin/metrics` analytics endpoint (`42 passed`) + Web admin KPI Overview bar charts, filterable Grievance Dashboard, event timeline modal, Department/Priority assignment, and status workflow transitions (`3 passed` Vitest)
 - T-072 Backend scheme metadata & RAG corpus moderation API (`GET /v1/schemes`, `/v1/schemes/{id}`, `GET/POST /v1/admin/documents`, verifier-only `/v1/admin/documents/{id}/verify`, `43 passed` pytest) + Web admin Notice publishing/expiry console and Verifier-only Corpus approval UI (`5 passed` Vitest)
 - T-073 Backend field inspection endpoints (`GET /v1/inspections/tasks`, `POST /v1/admin/inspection-tasks`, idempotent `POST /v1/inspections/reports`, plus `POST /v1/sync/batch` `inspection_report` support; `44 passed` pytest), Room v6 `MIGRATION_5_6` (`inspection_task_local`, `inspection_report_local`), `MediaUploadManager` + `RetrofitOutboxTransport` evidence/sync pipeline, and Android `:feature:field` offline inspection UI (`17.74 MB` arm64 APK)
-- T-080 2 GB device performance hardening & APK budget verification: deferred SQLCipher/Keystore DB init off `MainActivity.onCreate()` via `dagger.Lazy`, enabled SQLCipher WAL mode, added `checkReleaseApkSize` (`7.62 MB` `arm64-v8a` / `5.94 MB` `armeabi-v7a` / `8.16 MB` `x86_64` release APKs vs `< 30 MB` budget), added `WorkManagerOutboxSchedulerTest` verifying connected non-polling background sync, and logged `docs/testing/PERFORMANCE_2GB_REPORT.md` (interactive `am start -W` / `dumpsys meminfo` pending ADB-authorized 2 GB AVD & physical 4 GB run)
-- T-081 Usability & low-literacy accessibility hardening: audited Hindi/English string parity across all 6 Android resource pairs, localized remaining `FieldScreen` literals, enforced `>= 48.dp` touch targets across onboarding & field action controls (`FieldScreenTest` Hindi & `assertHeightIsAtLeast(48.dp)` assertions), and documented ethical zero-PII task protocol in `docs/testing/USABILITY_STUDY_PROTOCOL.md` (supervised participant trials pending)
+- T-080 IN PROGRESS — performance hardening and APK-budget checks are implemented; a 3.54-GiB `RMX2156` physical baseline is recorded, but the interactive 2-GiB AVD benchmark is still pending. The `90.6 MB` PSS result is from the `Pixel_10_Pro` emulator, not a verified 2-GiB AVD.
+- T-081 IN PROGRESS — Hindi/English parity and accessibility UI checks are complete, and the zero-PII study protocol is ready; supervised human participant sessions have not yet been run.
 - T-082 Executed full security, privacy, dependency, docs-drift, and AI golden-set audit (`.agents/workflows/audit.md`), recorded findings in `docs/audit/AUDIT_REPORT_2026-12-13.md`, updated `docs/audit/RISK_REGISTER.md` (`R1`–`R11`), re-verified AI golden sets (`100.0%` across all gates), and opened follow-up remediation tasks `T-083`–`T-086`
 - T-083 Encrypted `EncryptedTokenStore` per-profile JWT tokens using shared `KeystoreAesGcmCipher` (Android Keystore AES-256-GCM), eliminated cipher duplication with `DatabaseKeyManager`, enforced fail-closed `SecurityException` on non-debug builds without Keystore, and added `KeystoreSecurityTest`
 - T-084 Enforced non-dev validation of `AI_SERVICE_API_KEY` & `OBJECT_STORAGE_SECRET_KEY` (`backend` & `ai-service`), added TLS-only Android release `network_security_config.xml` + HTTPS `API_BASE_URL` build guard (`checkReleaseApkSize` `7.62 MB`), and upgraded `web-admin` `vitest` (`4.1.12`) + `postcss` override (`0` `pnpm audit` advisories)
-- T-085 Implemented DPDP account erasure (`DELETE /v1/me`), consent withdrawal (`POST /v1/consent/{id}/withdraw`), SigV4 `ObjectStorageService.delete_object`, and orphaned media TTL cleanup (`POST /v1/admin/media/cleanup-orphans`) with `AuditLog` tracking and `test_dpdp_and_media_ttl.py` (`ruff` + `mypy --strict` clean across 83 source files; Postgres execution pending Docker engine)
+- T-085 Implemented DPDP account erasure (`DELETE /v1/me`), consent withdrawal (`POST /v1/consent/{id}/withdraw`), SigV4 `ObjectStorageService.delete_object`, and orphaned media TTL cleanup (`POST /v1/admin/media/cleanup-orphans`) with `AuditLog` tracking and `test_dpdp_and_media_ttl.py`; backend integration tests subsequently passed in T-093 (67 tests against disposable Postgres/PostGIS/pgvector and MinIO)
 - T-086 Aligned `API_SPEC.md`/`DATA_MODEL.md` doc drift (`GET /admin/documents` & `Role` enum note), implemented Android Room v7 `cached_scheme` (`MIGRATION_6_7`, `CachedSchemeEntity`, `syncSchemes` + `Migration6To7Test` + scheme delta tombstone test), and added the dedicated `ai-service` GitHub Actions CI job
+- T-092 Shared Android Material 3 theme and reusable UI components; merged through PRs #3, #4, and #9. Android compile, tests, lint, and APK checks passed in T-093 validation.
 - T-088 Full-stack stabilisation (`feature/full-stack-stabilisation` Phases 1–5, `AUDIT.md`): Room v8→v11 (`owner_profile_id` isolation, `location_label`, bilingual `cached_notice`), Alembic `0004`+`0005`, Guest/Resident token isolation, active GPS + Ward/Landmark fallback, `offline_verified_kb.json` AI KB, lifecycle mic release, app-wide EN/HI locale switching, PIN-gated DPDP confirmations, Material 3 4-tile Home & 4-step Grievance UI/UX overhaul (`7.84 MB` arm64 release APK), 200% font-scale Robolectric tests, `MANUAL_TEST_CHECKLIST.md`, and `BACKLOG.md` (`62 passed` backend, `12 passed` AI, `5 passed` web-admin, `BUILD SUCCESSFUL` Android)
 - T-090 Report draft and 42-page PDF prepared locally; files are excluded from this remote deployment push pending privacy review
-- T-093 Pinned and verified Python/uv, Android JDK/Gradle/plugins, Node/pnpm, CI runner, and container image baselines; local CI-equivalent checks passed. See `docs/audit/TOOLCHAIN_COMPATIBILITY_2026-12-16.md`.
-
-## In progress
-- `T-092`: Shared Android Material 3 theme and reusable UI components; local compile/tests now pass as part of T-093 validation; PR review pending.
+- T-093 Pinned and verified Python/uv, Android JDK/Gradle/plugins, Node/pnpm, CI runner, and container image baselines; PR #8 merged and all remote CI checks passed. See `docs/audit/TOOLCHAIN_COMPATIBILITY_2026-12-16.md`.
+- T-094 Audited local/remote branches and reconciled project docs; see `docs/audit/BRANCH_AND_DOCUMENTATION_AUDIT_2026-12-16.md`.
 
 ## Next up
+- Complete the interactive 2-GiB AVD measurements for T-080 and supervised participant sessions for T-081 before claiming those validation benchmarks are complete.
 - Complete the synthetic-only Render/Supabase deployment and HTTP/S3 smoke tests using [Deployment Guide](../dev/DEPLOYMENT.md).
 
 ## Blockers
-- `ADR-0007`…`ADR-0010` await human PR `Accepted` sign-off; `T-020` requires CI gate + Android dependency approval.
+- `ADR-0007`…`ADR-0010` still await human `Accepted` sign-off. Hosted Render/Supabase validation remains open under R12; repository branch protection is also not configured (R13).
 
 ## Environment / commands established
 - `infra`: `docker compose --env-file .env -f infra/docker-compose.yml up -d` | `docker compose --env-file .env.example -f infra/docker-compose.yml config` | `docker compose --env-file .env -f infra/docker-compose.yml ps`
-- `backend`: `cd backend && uv run fastapi dev` | `cd backend && uv run pytest -v` | `cd backend && uv run ruff check . && uv run mypy .`
-- `ai-service`: `cd ai-service && uv run fastapi dev --port 8001` | `cd ai-service && uv run pytest -v` | `cd ai-service && uv run ruff check . && uv run mypy .`
-- `web-admin`: `cd web-admin && pnpm dev` | `cd web-admin && pnpm test` | `cd web-admin && pnpm lint && pnpm build`
+- `backend`: `cd backend && uv sync --locked` before `uv run fastapi dev`, `uv run pytest -v`, or `uv run ruff check . && uv run mypy .`
+- `ai-service`: `cd ai-service && uv sync --locked` before `uv run fastapi dev --port 8001`, `uv run pytest -v`, or `uv run ruff check . && uv run mypy .`
+- `web-admin`: `cd web-admin && corepack pnpm install --frozen-lockfile` before `corepack pnpm dev`, `corepack pnpm test`, or `corepack pnpm lint && corepack pnpm build`
 
 ## Metrics snapshot (fill during Phase 8)
 APK size: 7.88 MB arm64-v8a / 6.20 MB armeabi-v7a / 8.43 MB x86_64 R8 release (< 30.00 MB each) · Emulator (`Pixel_10_Pro` debug APK, SwiftShader GPU): 4242 ms cold start, 90,595 KB PSS (`~88.5 MB`) · Backend: 67 passed (Postgres+PostGIS+pgvector & MinIO) · AI Service: 12 passed, 100.0% intent (`36/36`), 100.0% priority (`12/12`), 100.0% citation/faithfulness/refusal (`28/28`) · Web Admin: 5 passed · Physical `RMX2156` baseline (`T-087`): 1453–1778 ms cold launch (`154 MB` PSS)
