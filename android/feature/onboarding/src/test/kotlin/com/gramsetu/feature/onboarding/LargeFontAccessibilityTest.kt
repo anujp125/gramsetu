@@ -40,6 +40,7 @@ class LargeFontAccessibilityTest {
             }
         }
 
+        composeRule.onNodeWithTag("home_brand_mark").assertIsDisplayed()
         composeRule.onNodeWithTag("home_profile_btn").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         composeRule.onNodeWithTag("home_lang_btn").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         composeRule.onNodeWithTag("refresh_sync_btn").performScrollTo().assertHeightIsAtLeast(48.dp)

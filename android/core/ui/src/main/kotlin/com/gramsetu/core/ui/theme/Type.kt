@@ -123,7 +123,7 @@ internal val GramSetuTypography =
         labelSmall =
             TextStyle(
                 fontFamily = GramSetuFontFamily,
-                fontSize = 11.sp,
+                fontSize = 12.sp,
                 lineHeight = 16.sp,
                 fontWeight = FontWeight.Medium,
                 platformStyle = DevanagariPlatformStyle,

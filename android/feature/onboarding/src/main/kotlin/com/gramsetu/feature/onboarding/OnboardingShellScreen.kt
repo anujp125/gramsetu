@@ -2,7 +2,6 @@ package com.gramsetu.feature.onboarding
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
@@ -22,8 +21,6 @@ import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
@@ -41,8 +38,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -56,10 +51,15 @@ import com.gramsetu.core.domain.model.LanguageCode
 import com.gramsetu.core.domain.model.SessionMode
 import com.gramsetu.core.domain.model.UserRole
 import com.gramsetu.core.ui.components.FreshnessTimestampLabel
+import com.gramsetu.core.ui.components.GramSetuBrandMark
+import com.gramsetu.core.ui.components.GramSetuDashboardTile
+import com.gramsetu.core.ui.components.GramSetuTileSpec
 import com.gramsetu.core.ui.components.InlineControlError
 import com.gramsetu.core.ui.components.SahayakSessionBanner
 import com.gramsetu.core.ui.components.SyncStatusBadge
 import com.gramsetu.core.ui.format.UiFormatters
+import com.gramsetu.core.ui.theme.GramSetuTheme
+import com.gramsetu.core.ui.theme.GramSetuTransitions
 import com.gramsetu.core.ui.R as CoreUiR
 
 @Composable
@@ -85,6 +85,7 @@ fun OnboardingShellScreen(
     modifier: Modifier = Modifier,
     syncOverview: OnboardingSyncOverview? = null,
 ) {
+    val spacing = GramSetuTheme.spacing
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
@@ -111,8 +112,8 @@ fun OnboardingShellScreen(
                     .fillMaxSize()
                     .padding(padding)
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+                    .padding(horizontal = spacing.screenHorizontal, vertical = spacing.sm),
+            verticalArrangement = Arrangement.spacedBy(spacing.md),
         ) {
             if (sessionMode is SessionMode.Guest) {
                 GuestModeCompactStrip(tenantName = sessionMode.tenantName, onEndGuest = actions.onEndAssistedOrGuest)
@@ -142,27 +143,40 @@ private fun HomeTopBar(
     onSwitchProfile: () -> Unit,
     onChangeLanguage: () -> Unit,
 ) {
+    val spacing = GramSetuTheme.spacing
     Surface(color = MaterialTheme.colorScheme.surface) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = spacing.screenHorizontal, vertical = spacing.sm),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
-                Text(
-                    text = stringResource(id = R.string.onboarding_title),
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = MaterialTheme.colorScheme.primary,
+            Row(
+                modifier = Modifier.weight(1f).padding(end = spacing.sm),
+                horizontalArrangement = Arrangement.spacedBy(spacing.sm),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                GramSetuBrandMark(
+                    modifier = Modifier.testTag("home_brand_mark"),
+                    size = 40.dp,
                 )
-                val subtitle = resolveTopBarSubtitle(sessionMode)
-                if (subtitle.isNotBlank()) {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = subtitle,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        text = stringResource(id = R.string.onboarding_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = MaterialTheme.colorScheme.primary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
+                    val subtitle = resolveTopBarSubtitle(sessionMode)
+                    if (subtitle.isNotBlank()) {
+                        Text(
+                            text = subtitle,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
             }
             Row(
@@ -220,7 +234,10 @@ private fun TopBarPillButton(
 ) {
     OutlinedButton(
         onClick = onClick,
-        modifier = modifier.defaultMinSize(minHeight = 48.dp).semantics { contentDescription = contentDesc },
+        modifier =
+            modifier
+                .defaultMinSize(minHeight = GramSetuTheme.spacing.touchTargetMin)
+                .semantics { contentDescription = contentDesc },
     ) {
         Icon(imageVector = icon, contentDescription = null, modifier = Modifier.size(18.dp))
         Text(
@@ -248,7 +265,10 @@ private fun TopBarLanguageChip(
     val desc = stringResource(id = R.string.onboarding_change_language)
     OutlinedButton(
         onClick = onClick,
-        modifier = modifier.defaultMinSize(minHeight = 48.dp).semantics { contentDescription = desc },
+        modifier =
+            modifier
+                .defaultMinSize(minHeight = GramSetuTheme.spacing.touchTargetMin)
+                .semantics { contentDescription = desc },
     ) {
         Text(text = langLabel, style = MaterialTheme.typography.labelLarge)
     }
@@ -277,7 +297,10 @@ private fun GuestModeCompactStrip(
             )
             TextButton(
                 onClick = onEndGuest,
-                modifier = Modifier.defaultMinSize(minHeight = 48.dp).testTag("exit_guest_btn"),
+                modifier =
+                    Modifier
+                        .defaultMinSize(minHeight = GramSetuTheme.spacing.touchTargetMin)
+                        .testTag("exit_guest_btn"),
             ) {
                 Text(
                     text = stringResource(id = R.string.guest_mode_exit),
@@ -296,6 +319,7 @@ private fun CompactExpandableSyncStrip(
     onRequestServerSignIn: () -> Unit,
 ) {
     var isExpanded by rememberSaveable { mutableStateOf(false) }
+    val reduceMotion = GramSetuTheme.motion.reduceMotion
     OutlinedCard(
         shape = MaterialTheme.shapes.medium,
         modifier = Modifier.fillMaxWidth().testTag("sync_overview_card"),
@@ -314,7 +338,11 @@ private fun CompactExpandableSyncStrip(
             if (overview.syncErrorMessage != null) {
                 InlineControlError(message = overview.syncErrorMessage)
             }
-            AnimatedVisibility(visible = isExpanded) {
+            AnimatedVisibility(
+                visible = isExpanded,
+                enter = GramSetuTransitions.expandSection(reduceMotion),
+                exit = GramSetuTransitions.collapseSection(reduceMotion),
+            ) {
                 SyncExpandedDetails(
                     overview = overview,
                     isGuest = isGuest,
@@ -371,7 +399,13 @@ private fun SyncStripHeaderRow(
         IconButton(
             onClick = onRefreshSync,
             enabled = !overview.isRefreshingSync,
-            modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp).testTag("refresh_sync_btn"),
+            modifier =
+                Modifier
+                    .defaultMinSize(
+                        minWidth = GramSetuTheme.spacing.touchTargetMin,
+                        minHeight = GramSetuTheme.spacing.touchTargetMin,
+                    )
+                    .testTag("refresh_sync_btn"),
         ) {
             Icon(
                 imageVector = Icons.Filled.Refresh,
@@ -380,7 +414,13 @@ private fun SyncStripHeaderRow(
         }
         IconButton(
             onClick = onToggleExpand,
-            modifier = Modifier.defaultMinSize(minWidth = 48.dp, minHeight = 48.dp).testTag("sync_expand_btn"),
+            modifier =
+                Modifier
+                    .defaultMinSize(
+                        minWidth = GramSetuTheme.spacing.touchTargetMin,
+                        minHeight = GramSetuTheme.spacing.touchTargetMin,
+                    )
+                    .testTag("sync_expand_btn"),
         ) {
             Icon(
                 imageVector = if (isExpanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
@@ -428,7 +468,11 @@ private fun ResidentSyncQueueSection(
     if (overview.needsServerSignIn) {
         OutlinedButton(
             onClick = onRequestServerSignIn,
-            modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp).testTag("sync_signin_btn"),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .defaultMinSize(minHeight = GramSetuTheme.spacing.touchTargetMin)
+                    .testTag("sync_signin_btn"),
         ) {
             Text(text = stringResource(id = R.string.sync_signin_button))
         }
@@ -467,14 +511,15 @@ private fun HomeActionTileGrid(
     showFieldMode: Boolean,
 ) {
     val scheme = MaterialTheme.colorScheme
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    val spacing = GramSetuTheme.spacing
+    Column(verticalArrangement = Arrangement.spacedBy(spacing.sm)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing.sm),
         ) {
-            HomeDashboardTile(
+            GramSetuDashboardTile(
                 spec =
-                    TileSpec(
+                    GramSetuTileSpec(
                         title = stringResource(id = R.string.home_tile_report_problem),
                         containerColor = scheme.primaryContainer,
                         contentColor = scheme.onPrimaryContainer,
@@ -483,9 +528,9 @@ private fun HomeActionTileGrid(
                 onClick = actions.onOpenGrievance,
                 modifier = Modifier.weight(1f).testTag("home_tile_report_problem"),
             )
-            HomeDashboardTile(
+            GramSetuDashboardTile(
                 spec =
-                    TileSpec(
+                    GramSetuTileSpec(
                         title = stringResource(id = R.string.home_tile_my_complaints),
                         containerColor = scheme.secondaryContainer,
                         contentColor = scheme.onSecondaryContainer,
@@ -497,11 +542,11 @@ private fun HomeActionTileGrid(
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(spacing.sm),
         ) {
-            HomeDashboardTile(
+            GramSetuDashboardTile(
                 spec =
-                    TileSpec(
+                    GramSetuTileSpec(
                         title = stringResource(id = R.string.home_tile_notices),
                         containerColor = scheme.tertiaryContainer,
                         contentColor = scheme.onTertiaryContainer,
@@ -510,9 +555,9 @@ private fun HomeActionTileGrid(
                 onClick = actions.onContinue,
                 modifier = Modifier.weight(1f).testTag("home_tile_notices"),
             )
-            HomeDashboardTile(
+            GramSetuDashboardTile(
                 spec =
-                    TileSpec(
+                    GramSetuTileSpec(
                         title = stringResource(id = R.string.home_tile_ask_sahayak),
                         containerColor = scheme.surfaceVariant,
                         contentColor = scheme.onSurfaceVariant,
@@ -529,67 +574,17 @@ private fun HomeActionTileGrid(
                 modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 64.dp).testTag("open_field_mode_btn"),
             ) {
                 Row(
-                    modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    modifier = Modifier.fillMaxWidth().padding(spacing.cardPadding),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(spacing.sm),
                 ) {
-                    Icon(imageVector = Icons.Filled.Build, contentDescription = null, modifier = Modifier.size(28.dp))
+                    Icon(imageVector = Icons.Filled.Build, contentDescription = null, modifier = Modifier.size(24.dp))
                     Text(
                         text = stringResource(id = R.string.onboarding_open_field_mode),
                         style = MaterialTheme.typography.titleMedium,
                     )
                 }
             }
-        }
-    }
-}
-
-private data class TileSpec(
-    val title: String,
-    val containerColor: Color,
-    val contentColor: Color,
-    val vectorIcon: ImageVector? = null,
-    val painterIcon: Painter? = null,
-)
-
-@Composable
-private fun HomeDashboardTile(
-    spec: TileSpec,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Card(
-        onClick = onClick,
-        colors = CardDefaults.cardColors(containerColor = spec.containerColor, contentColor = spec.contentColor),
-        shape = MaterialTheme.shapes.large,
-        modifier = modifier.defaultMinSize(minHeight = 136.dp).semantics { contentDescription = spec.title },
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Box(modifier = Modifier.size(36.dp), contentAlignment = Alignment.CenterStart) {
-                when {
-                    spec.vectorIcon != null ->
-                        Icon(
-                            imageVector = spec.vectorIcon,
-                            contentDescription = null,
-                            modifier = Modifier.size(32.dp),
-                        )
-                    spec.painterIcon != null ->
-                        Icon(
-                            painter = spec.painterIcon,
-                            contentDescription = null,
-                            modifier = Modifier.size(32.dp),
-                        )
-                }
-            }
-            Text(
-                text = spec.title,
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-            )
         }
     }
 }

@@ -4,4 +4,5 @@
 - Audio read-aloud for notices and key screens; adjustable speech rate.
 - Support low-literacy flows: icons, voice, minimal typing, constrained choices for critical inputs.
 - Multilingual: right fonts, number/date formats, no truncated scripts.
+- Navigation tabs may hide unselected visual labels only when each icon keeps its localized TalkBack label.
 - Test with first-time and low-literacy users; record task-completion and error rates (see `docs/testing/TEST_STRATEGY.md`).
