@@ -20,6 +20,6 @@ Maps requirements to tests. Fill the "Test IDs" column as tests are written.
 | Android Emulator (4–6 GB AVD) | 4–6 GB | API 33+ | UI/instrumented regression, high-tier pack tests |
 
 ## Measurement protocols
-- **Cold start (< 3 s):** measured via `adb shell am start -W` / Macrobenchmark Time-to-Initial-Display (TTID) from process launch to first interactive frame on the 2 GB AVD and 4 GB physical device.
+- **Cold start (< 3 s):** measure via `adb shell am start -W` / Macrobenchmark Time-to-Initial-Display (TTID) from process launch to first interactive frame on the 2 GB AVD and 4 GB physical device. The physical-device result is recorded; the interactive 2 GB AVD measurement remains pending.
 - **Usability study (`T-081`):** synthetic tasks with verbal informed consent, no real PII recorded, measuring task completion and error rate vs text form baseline — protocol & pre-study automated accessibility checks documented in `docs/testing/USABILITY_STUDY_PROTOCOL.md` (live participant sessions pending).
 - **2 GB performance (`T-080`):** APK budgets (`7.62 MB` arm64 release / `17.94 MB` debug), startup/memory/battery hardening, and interactive `adb` verification commands documented in `docs/testing/PERFORMANCE_2GB_REPORT.md`.

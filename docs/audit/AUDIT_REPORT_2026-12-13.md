@@ -2,6 +2,8 @@
 
 **Date:** 2026-12-13 · **Auditor:** Antigravity (`.agents/workflows/audit.md`) · **Branch:** `feature/T-082-security-privacy-audit`
 
+> Historical snapshot, not a current security or dependency assessment. Remediation tasks T-083–T-086 are marked complete in `docs/agent/TASKS.md`; the findings below describe the state observed on 2026-12-13 and must not be treated as current without revalidation. Finding S4's CI observation was addressed by T-086; the `sessionStorage` observation remains a design consideration.
+
 ---
 
 ## 1. Dependency Audit (`docs/audit/DEPENDENCY_AUDIT.md`)
@@ -34,9 +36,9 @@
 | **T13 Sahayak consent** | `ConsentLog` / `ConsentLocalEntity` requires beneficiary/purpose/mode and records `operator_id` + `consent_log_id`. | Pass |
 
 ### Security Findings Opened (Not Silently Fixed)
-- **Finding S1 (High — `T-083`):** [EncryptedTokenStore.kt](file:///c:/Users/anujp/OneDrive/Desktop/gramsetu/android/core/data/src/main/kotlin/com/gramsetu/core/data/security/EncryptedTokenStore.kt) persists per-profile JWT access/refresh tokens in unencrypted Preferences DataStore (`gramsetu_profile_tokens`) without AES-GCM Keystore wrapping, contradicting its class name and `DATA_MODEL.md` ("per-profile encrypted refresh token").
-- **Finding S2 (Medium — `T-083`):** [DatabaseKeyManager.kt](file:///c:/Users/anujp/OneDrive/Desktop/gramsetu/android/core/data/src/main/kotlin/com/gramsetu/core/data/security/DatabaseKeyManager.kt#L56) falls back to `"raw:" + Base64` if Android Keystore fails — convenient for JVM tests, but non-debug Android builds must fail closed instead of persisting an unwrapped DB key.
-- **Finding S3 (Medium — `T-084`):** [config.py](file:///c:/Users/anujp/OneDrive/Desktop/gramsetu/backend/app/core/config.py#L51) validates only `jwt_secret` outside `development`, leaving `ai_service_api_key = "change-me"` and `object_storage_secret_key = "change-me"` unchecked; Android release lacks a `network_security_config.xml` disabling cleartext HTTP (`http://10.0.2.2`).
+- **Finding S1 (High — `T-083`):** [EncryptedTokenStore.kt](../../android/core/data/src/main/kotlin/com/gramsetu/core/data/security/EncryptedTokenStore.kt) persists per-profile JWT access/refresh tokens in unencrypted Preferences DataStore (`gramsetu_profile_tokens`) without AES-GCM Keystore wrapping, contradicting its class name and `DATA_MODEL.md` ("per-profile encrypted refresh token").
+- **Finding S2 (Medium — `T-083`):** [DatabaseKeyManager.kt](../../android/core/data/src/main/kotlin/com/gramsetu/core/data/security/DatabaseKeyManager.kt#L56) falls back to `"raw:" + Base64` if Android Keystore fails — convenient for JVM tests, but non-debug Android builds must fail closed instead of persisting an unwrapped DB key.
+- **Finding S3 (Medium — `T-084`):** [config.py](../../backend/app/core/config.py#L51) validates only `jwt_secret` outside `development`, leaving `ai_service_api_key = "change-me"` and `object_storage_secret_key = "change-me"` unchecked; Android release lacks a `network_security_config.xml` disabling cleartext HTTP (`http://10.0.2.2`).
 - **Finding S4 (Low — `T-086`):** `web-admin` stores the JWT session in browser `sessionStorage` (`gramsetu_admin_session_v1`); `ai-service` CI gate (`# TODO(T-060)`) is not yet wired into `.github/workflows/ci.yml`.
 
 ---

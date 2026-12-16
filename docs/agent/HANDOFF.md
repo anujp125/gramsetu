@@ -1,18 +1,12 @@
 # Handoff
 - **Date:** 2026-12-16
 - **Agent/tool:** GitHub Copilot
-- **Task:** T-093 — toolchain compatibility
-- **Branch:** `chore/T-093-toolchain-compatibility`
-- **PR:** [#8](https://github.com/anujp125/gramsetu/pull/8) — open
-- **Done:** Pinned and aligned CI, Python/uv, Android JDK/Gradle/plugins, Node/pnpm, and container images. Fixed Android build blockers, accessible consent semantics, and viewport-sensitive Compose tests. Updated setup, toolchain, dependency, audit, changelog, and project-state documentation.
-- **Files changed:** CI workflow; Android Gradle configuration, dependency scopes, UI, and tests; Python/Node metadata; service and database Dockerfiles; Compose files; developer/setup/deployment docs; T-093 audit and task records.
-- **Tests run + results:**
-  - Backend: `uv run --locked ruff check .` and `uv run --locked mypy .` passed; `uv run --locked pytest -v` passed (67 tests) against disposable Postgres/PostGIS/pgvector, MinIO, and AI-service fixtures.
-  - AI service: locked Ruff, mypy, and pytest checks passed (12 tests); offline golden evaluation passed.
-  - Web admin: Corepack lint, tests (5), and production build passed locally; Node 22 Docker image build passed.
-  - Android: Gradle 8.12.1 wrapper, KSP, and debug assembly passed; `.\gradlew.bat ktlintCheck detekt testDebugUnitTest checkDebugApkSize assembleRelease checkReleaseApkSize --no-daemon` passed with Android Studio JDK 21. Debug and release APKs all met the 30 MB budget.
-  - Docker: development/production Compose configuration and four image builds passed.
-  - `git diff --check` passed.
-- **Next:** Request human review of PR #8.
+- **Task:** T-094 — local/remote branch and documentation audit
+- **Branch:** `docs/audit-docs-corrections`
+- **PR:** Not yet opened
+- **Done:** Refreshed remote refs; audited local and remote branches and merged PR history; reconciled T-080/T-081 validation status, T-092/T-093 merge status, setup commands, historical audit framing, portable source links, and accessibility guidance. Recorded branch protection and validation gaps in the audit report and risk register.
+- **Files changed:** `docs/design/ACCESSIBILITY.md`; agent state, task, and handoff docs; testing known issues; audit activity log, full-stack audit, risk register, historical audit links; new branch/documentation audit report.
+- **Tests run + results:** Repository-wide Markdown relative-link check passed (114 files scanned, zero broken relative links); `git diff --check` passed. Documentation-only changes; no code tests required.
+- **Next:** Review and merge the documentation PR. Configure `main` branch protection and clean verified stale refs as a separate maintainer action.
 - **Open questions:** None.
-- **Known issues/limits:** JDK 17 is configured for CI but unavailable locally; the local Android run used JDK 21. All remote GitHub Actions checks passed on the pinned JDK 17 runner. Updated dependency vulnerability scanning and external deployment were not performed.
+- **Known issues/limits:** GitHub reports all remote branches as unprotected. Local `main` was 10 commits behind `origin/main`; stale local refs and merged topic branches were not deleted. Hosted Render/Supabase validation, the T-080 2 GB AVD benchmark, and T-081 supervised participant sessions remain pending.

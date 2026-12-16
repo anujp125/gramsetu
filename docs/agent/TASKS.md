@@ -51,8 +51,8 @@ Statuses: TODO · IN PROGRESS · BLOCKED · REVIEW · DONE. Take the top unblock
 - [x] T-073 Field worker offline inspection tasks/evidence — DONE
 
 ## Phase 8 — Evaluation and hardening
-- [x] T-080 Performance on 2 GB device (APK, cold start, memory/battery) — DONE
-- [x] T-081 Usability study with first-time/low-literacy users — DONE
+- [ ] T-080 Performance on 2 GB device (APK, cold start, memory/battery) — IN PROGRESS (hardening and 4 GB physical-device baseline done; interactive 2 GB AVD benchmark pending)
+- [ ] T-081 Usability study with first-time/low-literacy users — IN PROGRESS (accessibility readiness and protocol done; supervised participant sessions pending)
 - [x] T-082 Security/privacy audit (`.agents/workflows/audit.md`) — DONE
 
 ### Audit follow-ups (opened by T-082; pre-release gate)
@@ -62,12 +62,13 @@ Statuses: TODO · IN PROGRESS · BLOCKED · REVIEW · DONE. Take the top unblock
 - [x] T-086 Align minor `API_SPEC.md`/`DATA_MODEL.md` doc drift (`role` enum note, `GET /admin/documents`, `cached_scheme`) & add `ai-service` CI job — DONE
 - [x] T-087 Live-data auth/refresh/Room v8/grievance media wiring, Material 3 `NavigationBar` UI/UX overhaul & `RMX2156` physical device verification — DONE
 - [x] T-088 Full-stack stabilisation, P0/P1/P2 logic & Material 3 UI/UX overhaul across Phases 1–5 (`AUDIT.md`) — DONE
-- [ ] T-093 Align and verify Python/uv, Android JDK/Gradle, Node/pnpm, CI, and container toolchains — REVIEW (PR #8 open; local and remote CI checks passed; human review pending)
+- [x] T-093 Align and verify Python/uv, Android JDK/Gradle, Node/pnpm, CI, and container toolchains — DONE (PR #8 merged; all GitHub Actions checks passed)
+- [x] T-094 Audit local/remote branches and reconcile stale documentation statuses — DONE (report: `docs/audit/BRANCH_AND_DOCUMENTATION_AUDIT_2026-12-16.md`)
 
 ## Phase 9 — Demo and release
 - [ ] T-090 Demo script, project report assets — TODO
 - [ ] T-091 Release candidate v0.x — TODO
-- [ ] T-092 Shared Android Material 3 theme and reusable UI components — REVIEW (SDK-dependent validation completed in T-093; PR review pending)
+- [x] T-092 Shared Android Material 3 theme and reusable UI components — DONE (merged through PRs #3, #4, and #9; Android validation passed in T-093)
 
 ## Ideas / Parking lot
 (Agents: add out-of-scope ideas here; do not implement.)
