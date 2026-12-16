@@ -1,4 +1,9 @@
 # Project State
+_Last updated: 2026-12-16 by GitHub Copilot (`T-092` shared Android UI foundation)_
+
+**Phase:** Audit follow-ups `T-083`–`T-088` complete; `T-092` shared Android UI foundation committed and pushed, with SDK validation pending; next Phase 9 (`T-090`)
+**Code status:** `infra/` (Docker Postgres+PostGIS+pgvector & MinIO verified), `backend/` (`0004`+`0005` Alembic migrations, P0 ownership/rate-limit/bbox/bilingual/DPDP media purge/pagination; `62 passed`), `ai-service/` (`12 passed`, `1.0` across all offline golden evals), `android/` (Room v11 `MIGRATION_10_11`, Material 3 4-tile Home & 4-step Grievance stepper, EXIF-stripped thumbnails, offline verified KB, 200% font-scale tests; `7.84 MB` `arm64-v8a` release APK), and `web-admin/` (`5 passed`).
+_Last updated: 2026-12-15 by Copilot SDK (`T-091` free-cloud demo readiness and deployment guide)_
 _Last updated: 2026-12-16 by GitHub Copilot (`T-093` toolchain compatibility)_
 
 **Phase:** Audit follow-ups `T-083`–`T-088` complete; `T-092` Android UI work has SDK validation; `T-093` toolchain alignment complete, [PR #8](https://github.com/anujp125/gramsetu/pull/8) open with local and remote CI passing; human review pending; next Phase 9 (`T-090`)
@@ -51,6 +56,8 @@ _Last updated: 2026-12-16 by GitHub Copilot (`T-093` toolchain compatibility)_
 - T-093 Pinned and verified Python/uv, Android JDK/Gradle/plugins, Node/pnpm, CI runner, and container image baselines; local CI-equivalent checks passed. See `docs/audit/TOOLCHAIN_COMPATIBILITY_2026-12-16.md`.
 
 ## In progress
+- `T-092`: Shared Android Material 3 theme and reusable UI components; formatting/static checks passed and branch push verified; Android compile/tests remain blocked by missing SDK.
+- `T-091`: Free-cloud release guide and local quality checks complete; live Render/Supabase smoke validation requires a human-managed project.
 - `T-092`: Shared Android Material 3 theme and reusable UI components; local compile/tests now pass as part of T-093 validation; PR review pending.
 
 ## Next up
