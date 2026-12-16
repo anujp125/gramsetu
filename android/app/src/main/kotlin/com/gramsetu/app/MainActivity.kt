@@ -23,11 +23,7 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -41,12 +37,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -60,6 +54,8 @@ import androidx.navigation.compose.rememberNavController
 import com.gramsetu.core.domain.model.LanguageCode
 import com.gramsetu.core.domain.model.SessionMode
 import com.gramsetu.core.domain.model.UserRole
+import com.gramsetu.core.ui.components.GramSetuBottomNavigationBar
+import com.gramsetu.core.ui.components.GramSetuNavigationTab
 import com.gramsetu.core.ui.theme.GramSetuTheme
 import com.gramsetu.core.ui.theme.GramSetuTransitions
 import com.gramsetu.core.ui.theme.GramSetuTransitions.popEnter
@@ -80,12 +76,25 @@ import android.graphics.Color as AndroidColor
 import com.gramsetu.core.ui.R as CoreUiR
 import com.gramsetu.feature.onboarding.R as OnboardingR
 
-private data class BottomTabSpec(
-    val route: String,
-    val labelRes: Int,
-    val vectorIcon: ImageVector? = null,
-    val drawableIconRes: Int? = null,
-)
+@Composable
+internal fun rememberAppStartDestination(
+    hasSelectedLanguage: Boolean,
+    hasActiveSession: Boolean,
+): String =
+    remember {
+        when {
+            !hasSelectedLanguage -> "language_onboarding"
+            !hasActiveSession -> "profile_switcher"
+            else -> "welcome"
+        }
+    }
+
+internal fun NavHostController.navigateHomeFromProfileSwitcher() {
+    navigate("welcome") {
+        popUpTo("profile_switcher") { inclusive = true }
+        launchSingleTop = true
+    }
+}
 
 @AndroidEntryPoint
 class MainActivity : AppCompatActivity() {
@@ -107,13 +116,10 @@ class MainActivity : AppCompatActivity() {
                         }
                         val navController = rememberNavController()
                         val startDestination =
-                            remember(resolved.selectedLanguage == null, resolved.sessionMode == null) {
-                                when {
-                                    resolved.selectedLanguage == null -> "language_onboarding"
-                                    resolved.sessionMode == null -> "profile_switcher"
-                                    else -> "welcome"
-                                }
-                            }
+                            rememberAppStartDestination(
+                                hasSelectedLanguage = resolved.selectedLanguage != null,
+                                hasActiveSession = resolved.sessionMode != null,
+                            )
                         GramSetuMainScaffold(
                             navController = navController,
                             startDestination = startDestination,
@@ -190,57 +196,49 @@ class MainActivity : AppCompatActivity() {
     ) {
         val tabs =
             buildList {
-                add(BottomTabSpec("welcome", OnboardingR.string.nav_home, vectorIcon = Icons.Filled.Home))
-                add(BottomTabSpec("hub", OnboardingR.string.nav_hub, drawableIconRes = CoreUiR.drawable.ic_campaign))
-                add(BottomTabSpec("grievance", OnboardingR.string.nav_grievance, vectorIcon = Icons.Filled.Edit))
                 add(
-                    BottomTabSpec(
-                        "assistant",
-                        OnboardingR.string.nav_assistant,
-                        drawableIconRes = CoreUiR.drawable.ic_sahayak_chat,
+                    GramSetuNavigationTab(
+                        route = "welcome",
+                        label = stringResource(id = OnboardingR.string.nav_home),
+                        vectorIcon = Icons.Filled.Home,
+                    ),
+                )
+                add(
+                    GramSetuNavigationTab(
+                        route = "hub",
+                        label = stringResource(id = OnboardingR.string.nav_hub),
+                        painterIcon = painterResource(id = CoreUiR.drawable.ic_campaign),
+                    ),
+                )
+                add(
+                    GramSetuNavigationTab(
+                        route = "grievance",
+                        label = stringResource(id = OnboardingR.string.nav_grievance),
+                        vectorIcon = Icons.Filled.Edit,
+                    ),
+                )
+                add(
+                    GramSetuNavigationTab(
+                        route = "assistant",
+                        label = stringResource(id = OnboardingR.string.nav_assistant),
+                        painterIcon = painterResource(id = CoreUiR.drawable.ic_sahayak_chat),
                     ),
                 )
                 if (showFieldTab) {
-                    add(BottomTabSpec("field", OnboardingR.string.nav_field, vectorIcon = Icons.Filled.Build))
+                    add(
+                        GramSetuNavigationTab(
+                            route = "field",
+                            label = stringResource(id = OnboardingR.string.nav_field),
+                            vectorIcon = Icons.Filled.Build,
+                        ),
+                    )
                 }
             }
-        val scheme = MaterialTheme.colorScheme
-        NavigationBar(
-            containerColor = scheme.surfaceContainerLow,
-            tonalElevation = GramSetuTheme.elevation.stickyBar,
-        ) {
-            tabs.forEach { tab ->
-                val label = stringResource(id = tab.labelRes)
-                NavigationBarItem(
-                    selected = currentRoute == tab.route,
-                    onClick = { onSelectRoute(tab.route) },
-                    alwaysShowLabel = true,
-                    colors =
-                        NavigationBarItemDefaults.colors(
-                            selectedIconColor = scheme.onPrimaryContainer,
-                            selectedTextColor = scheme.primary,
-                            indicatorColor = scheme.primaryContainer,
-                            unselectedIconColor = scheme.onSurfaceVariant,
-                            unselectedTextColor = scheme.onSurfaceVariant,
-                        ),
-                    icon = {
-                        when {
-                            tab.vectorIcon != null -> Icon(imageVector = tab.vectorIcon, contentDescription = label)
-                            tab.drawableIconRes != null ->
-                                Icon(painter = painterResource(id = tab.drawableIconRes), contentDescription = label)
-                        }
-                    },
-                    label = {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelSmall,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                )
-            }
-        }
+        GramSetuBottomNavigationBar(
+            tabs = tabs,
+            currentRoute = currentRoute,
+            onSelectRoute = onSelectRoute,
+        )
     }
 
     @Composable
@@ -253,7 +251,7 @@ class MainActivity : AppCompatActivity() {
             mainViewModel.endAssistedOrGuestSession {
                 runOnUiThread {
                     navController.navigate("profile_switcher") {
-                        popUpTo(0) { inclusive = true }
+                        popUpTo("welcome") { inclusive = true }
                         launchSingleTop = true
                     }
                 }
@@ -319,12 +317,7 @@ class MainActivity : AppCompatActivity() {
         }
         composable("profile_switcher") {
             ProfileSwitcherRoute(
-                onSessionReady = {
-                    navController.navigate("welcome") {
-                        popUpTo(0) { inclusive = true }
-                        launchSingleTop = true
-                    }
-                },
+                onSessionReady = navController::navigateHomeFromProfileSwitcher,
             )
         }
     }

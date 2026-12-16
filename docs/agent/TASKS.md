@@ -67,13 +67,21 @@ Statuses: TODO · IN PROGRESS · BLOCKED · REVIEW · DONE. Take the top unblock
 ## Phase 9 — Demo and release
 - [ ] T-090 Demo script, project report assets — TODO
 - [ ] T-091 Release candidate v0.x — TODO
-- [ ] T-092 Shared Android Material 3 theme and reusable UI components — REVIEW (Android SDK unavailable for build/tests)
+- [ ] T-092 Shared Android Material 3 theme and reusable UI components — REVIEW (SDK validation completed in T-093; PR review pending)
 - [x] T-090 Demo script, project report assets — DONE (2026-12-15: report draft and 42-page PDF prepared locally; remote publication is deferred pending privacy review)
 - [ ] T-091 Release candidate v0.x — IN PROGRESS
   - Plan: support Supabase Storage's S3 endpoint prefix in the existing SigV4 signer; isolate destructive backend tests and AI tests from deployment environment settings; document a no-card Render + Supabase synthetic-data deployment and step-by-step validation; run backend, AI, web-admin, and Compose checks.
   - Planned files: `.env.example`; backend settings, storage signer, and tests; AI test environment; deployment/setup/environment/operations/testing docs and service READMEs; architecture ADR/state, activity log, handoff, and changelog.
   - Guardrails: no schema/migration, auth/RBAC, sync, CI, or dependency changes; hosted provider configuration and live S3 smoke tests remain unverified until a human-owned demo project is available.
 - [ ] T-092 Shared Android Material 3 theme and reusable UI components — REVIEW (SDK-dependent validation completed in T-093; PR review pending)
+- [ ] T-094 Signed-release Android auth navigation — REVIEW (Robolectric regression test, lint, Detekt, and release APK budget passed; signed-device validation pending)
+  - Plan: keep the Compose navigation graph's initial destination stable while auth state changes, replace magic back-stack clearing with explicit routes, and add an auth-to-Home navigation regression test.
+  - Files: `android/app/src/main/kotlin/com/gramsetu/app/MainActivity.kt`; app navigation test/build test configuration; `android/build.gradle.kts` import placement required for Gradle test execution; `docs/testing/MANUAL_TEST_CHECKLIST.md`; task, state, activity, changelog, and handoff records.
+  - Guardrails: Android client navigation only; no backend auth/RBAC, API contract, schema, sync, or credential changes. Signed-device validation requires an attached Android device.
+- [ ] T-095 Compact Android design system — REVIEW (theme, Home/navigation refresh, accessibility checks, lint, Detekt, and release APK budget passed; physical visual review pending)
+  - Plan: refine the shared Material 3 palette, spacing, typography, shapes, brand mark, reusable dashboard cards, Home layout, bottom-tab labels, and lightweight reduced-motion-aware transitions; document the reusable tokens and validate English/Hindi accessibility.
+  - Files: `android/core/ui/src/main/kotlin/com/gramsetu/core/ui/theme/`; `android/core/ui/src/main/kotlin/com/gramsetu/core/ui/components/`; shared brand vector and Android launcher references; `android/feature/onboarding/src/main/kotlin/com/gramsetu/feature/onboarding/OnboardingShellScreen.kt`; `android/app/src/main/kotlin/com/gramsetu/app/MainActivity.kt`; focused Android UI tests; `docs/design/UI_GUIDELINES.md`; `docs/testing/MANUAL_TEST_CHECKLIST.md`; task, state, activity, changelog, and handoff records.
+  - Guardrails: presentation and shared components only; preserve civic workflows, localized text, minimum 48 dp interactive targets, font scaling, TalkBack descriptions, and 2–4 GB device performance. No schema, auth/RBAC, sync, CI, or dependency changes.
 
 ## Ideas / Parking lot
 (Agents: add out-of-scope ideas here; do not implement.)

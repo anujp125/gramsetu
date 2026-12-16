@@ -17,8 +17,9 @@ object GramSetuSpacing {
     val xl: Dp = 24.dp
     val xxl: Dp = 32.dp
     val screenHorizontal: Dp = 16.dp
-    val cardPadding: Dp = 16.dp
-    val sectionGap: Dp = 16.dp
+    val cardPadding: Dp = 12.dp
+    val sectionGap: Dp = 12.dp
+    val dashboardTileMinHeight: Dp = 112.dp
     val touchTargetMin: Dp = 48.dp
     val primaryButtonMin: Dp = 56.dp
 }
@@ -35,6 +36,7 @@ data class GramSetuSpacingTokens(
     val screenHorizontal: Dp = GramSetuSpacing.screenHorizontal,
     val cardPadding: Dp = GramSetuSpacing.cardPadding,
     val sectionGap: Dp = GramSetuSpacing.sectionGap,
+    val dashboardTileMinHeight: Dp = GramSetuSpacing.dashboardTileMinHeight,
     val touchTargetMin: Dp = GramSetuSpacing.touchTargetMin,
     val primaryButtonMin: Dp = GramSetuSpacing.primaryButtonMin,
 )

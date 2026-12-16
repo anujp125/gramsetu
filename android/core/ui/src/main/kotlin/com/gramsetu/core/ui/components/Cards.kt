@@ -171,7 +171,7 @@ fun GramSetuDashboardTile(
         shape = MaterialTheme.shapes.large,
         modifier =
             modifier
-                .defaultMinSize(minHeight = 136.dp)
+                .defaultMinSize(minHeight = spacing.dashboardTileMinHeight)
                 .gramSetuPressScale(interactionSource, enabled = true)
                 .semantics {
                     contentDescription = if (spec.subtitle != null) "${spec.title}, ${spec.subtitle}" else spec.title
@@ -181,17 +181,17 @@ fun GramSetuDashboardTile(
             modifier = Modifier.fillMaxWidth().padding(spacing.cardPadding),
             verticalArrangement = Arrangement.spacedBy(spacing.sm),
         ) {
-            Box(modifier = Modifier.size(36.dp), contentAlignment = Alignment.CenterStart) {
+            Box(modifier = Modifier.size(28.dp), contentAlignment = Alignment.CenterStart) {
                 when {
                     spec.vectorIcon != null ->
-                        Icon(spec.vectorIcon, contentDescription = null, modifier = Modifier.size(32.dp))
+                        Icon(spec.vectorIcon, contentDescription = null, modifier = Modifier.size(24.dp))
                     spec.painterIcon != null ->
-                        Icon(spec.painterIcon, contentDescription = null, modifier = Modifier.size(32.dp))
+                        Icon(spec.painterIcon, contentDescription = null, modifier = Modifier.size(24.dp))
                 }
             }
             Text(
                 text = spec.title,
-                style = MaterialTheme.typography.titleMedium,
+                style = MaterialTheme.typography.titleSmall,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )

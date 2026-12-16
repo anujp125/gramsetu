@@ -48,6 +48,8 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Production/demo container deployment stack (`backend/Dockerfile`, `ai-service/Dockerfile`, `web-admin/Dockerfile`, `infra/docker-compose.prod.yml`, `infra/Caddyfile` single-origin routing), Open-Meteo weather & `data.gov.in` Agmarknet mandi JSON normalization (`hub_adapters.py`), periodic notice-expiry/feed-refresh/media-TTL background worker (`maintenance_worker.py`), `bootstrap_prod` CLI, and `docs/dev/DEPLOYMENT.md`.
 
 ### Changed
+- Refined the Android root design system with a muted high-contrast palette, compact reusable Home tiles, a shared app brand mark, selected-only bottom-tab labels with retained accessibility descriptions, and reduced-motion-aware sync details (`T-095`).
+- Stabilized Android navigation across registration/sign-in state changes, replaced ambiguous back-stack clearing with explicit profile-switcher/Home routes, and corrected the Gradle test import placement needed to run Android checks (`T-094`).
 - Aligned Android Gradle/Kotlin/KSP/Hilt/Room/Detekt versions, pinned CI and Python/Node toolchains, and locked container image references to manifest digests (`T-093`).
 - Documented the supported toolchain matrix and fixed a missing Material 3 `Icon` import that blocked Android compilation (`T-093`).
 - Corrected Sahayak consent toggle semantics and made Compose viewport tests scroll before asserting visibility (`T-093`).

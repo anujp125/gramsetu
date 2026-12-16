@@ -1,8 +1,8 @@
 # Project State
-_Last updated: 2026-12-16 by GitHub Copilot (`T-092` shared Android UI foundation)_
+_Last updated: 2026-12-16 by Copilot SDK (`T-095` compact Android design-system refresh; physical visual review pending)_
 
-**Phase:** Audit follow-ups `T-083`–`T-088` complete; `T-092` shared Android UI foundation committed and pushed, with SDK validation pending; next Phase 9 (`T-090`)
-**Code status:** `infra/` (Docker Postgres+PostGIS+pgvector & MinIO verified), `backend/` (`0004`+`0005` Alembic migrations, P0 ownership/rate-limit/bbox/bilingual/DPDP media purge/pagination; `62 passed`), `ai-service/` (`12 passed`, `1.0` across all offline golden evals), `android/` (Room v11 `MIGRATION_10_11`, Material 3 4-tile Home & 4-step Grievance stepper, EXIF-stripped thumbnails, offline verified KB, 200% font-scale tests; `7.84 MB` `arm64-v8a` release APK), and `web-admin/` (`5 passed`).
+**Phase:** Audit follow-ups `T-083`–`T-088` complete; T-094 auth navigation and T-095 shared design-system changes implemented; continue Phase 9 release follow-ups
+**Code status:** `infra/` (Docker Postgres+PostGIS+pgvector & MinIO verified), `backend/` (`0004`+`0005` Alembic migrations; `67 passed`), `ai-service/` (`12 passed`, 100% across offline golden evals), `android/` (Room v11, compact Material 3 Home and shared design system, 200% font-scale tests; full targeted lint/test/build gates pass; release APKs 7.88 MB arm64-v8a / 6.20 MB armeabi-v7a / 8.43 MB x86_64), and `web-admin/` (`5 passed`).
 _Last updated: 2026-12-15 by Copilot SDK (`T-091` free-cloud demo readiness and deployment guide)_
 _Last updated: 2026-12-16 by GitHub Copilot (`T-093` toolchain compatibility)_
 
@@ -11,6 +11,8 @@ _Last updated: 2026-12-16 by GitHub Copilot (`T-093` toolchain compatibility)_
 **Docs status:** v0.2 reconciled (`T-001`), `D-001`…`D-013` & `ADR-0007`…`ADR-0010` (`T-002`), and Phases 1–7 documented.
 
 ## Done
+- T-094 Android registration/sign-in navigation graph stabilized; explicit profile/home back-stack routes and Robolectric regression test added. Android `ktlintCheck`, `detekt`, `testDebugUnitTest`, and release APK budget passed; signed-device verification pending.
+- T-095 Refined shared Material 3 palette, typography, spacing, shapes, brand mark, compact reusable dashboard tiles and bottom navigation; added WCAG contrast, tab accessibility, component and 200% Hindi font tests. Pixel_10_Pro visual review, targeted Android checks, and release APK budget passed; physical visual review pending.
 - T-000 Repository bootstrap (docs, rules, workflows, skills, templates)
 - T-001 Human review of all docs; resolved audit contradictions/gaps and confirmed *(proposed)* items
 - T-002 Resolved `D-001`…`D-013` in `DECISIONS_PENDING.md` and drafted `ADR-0007`…`ADR-0010`
@@ -56,12 +58,14 @@ _Last updated: 2026-12-16 by GitHub Copilot (`T-093` toolchain compatibility)_
 - T-093 Pinned and verified Python/uv, Android JDK/Gradle/plugins, Node/pnpm, CI runner, and container image baselines; local CI-equivalent checks passed. See `docs/audit/TOOLCHAIN_COMPATIBILITY_2026-12-16.md`.
 
 ## In progress
+- `T-094`: Code and Robolectric navigation regression are complete; signed-release device verification remains pending because no Android device is attached.
+- `T-095`: Implementation and emulator review are complete; final physical-device and human visual review remain pending.
 - `T-092`: Shared Android Material 3 theme and reusable UI components; formatting/static checks passed and branch push verified; Android compile/tests remain blocked by missing SDK.
 - `T-091`: Free-cloud release guide and local quality checks complete; live Render/Supabase smoke validation requires a human-managed project.
 - `T-092`: Shared Android Material 3 theme and reusable UI components; local compile/tests now pass as part of T-093 validation; PR review pending.
 
 ## Next up
-- Complete the synthetic-only Render/Supabase deployment and HTTP/S3 smoke tests using [Deployment Guide](../dev/DEPLOYMENT.md).
+- Complete T-094 signed-release auth and T-095 physical-device visual checks; then continue the synthetic-only Render/Supabase deployment and HTTP/S3 smoke tests using [Deployment Guide](../dev/DEPLOYMENT.md).
 
 ## Blockers
 - `ADR-0007`…`ADR-0010` await human PR `Accepted` sign-off; `T-020` requires CI gate + Android dependency approval.
