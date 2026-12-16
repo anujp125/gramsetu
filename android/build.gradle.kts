@@ -1,3 +1,5 @@
+import org.gradle.api.tasks.testing.Test
+
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.android.library) apply false
@@ -21,8 +23,6 @@ subprojects {
         allRules = false
     }
 }
-
-import org.gradle.api.tasks.testing.Test
 
 subprojects {
     tasks.withType<Test>().configureEach {
